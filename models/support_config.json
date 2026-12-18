@@ -1,0 +1,5 @@
+{
+ "best_retriever": "rerank",
+ "threshold": 0.25,
+ "top_k_context": 3
+}

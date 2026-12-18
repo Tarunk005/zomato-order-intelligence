@@ -1,0 +1,10 @@
+[
+ {"question": "Do you deliver to London?", "type": "near-domain"},
+ {"question": "What are the opening hours of the biryani restaurant near Koramangala?", "type": "near-domain"},
+ {"question": "How many calories are in a large paneer pizza?", "type": "near-domain"},
+ {"question": "Can I tip my delivery rider in cryptocurrency?", "type": "near-domain"},
+ {"question": "What is the capital of France?", "type": "far-domain"},
+ {"question": "Who won the football World Cup in 2018?", "type": "far-domain"},
+ {"question": "Explain how photosynthesis works.", "type": "far-domain"},
+ {"question": "What is the square root of 144?", "type": "far-domain"}
+]
