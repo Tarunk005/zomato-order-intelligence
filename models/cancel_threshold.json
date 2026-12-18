@@ -1,0 +1,8 @@
+{
+ "threshold": 0.6,
+ "model": "(e) XGB scale_pos_weight",
+ "chosen_on": "training out-of-fold probabilities (StratifiedKFold 5, seed 42)",
+ "fn_cost_inr": 120,
+ "fp_cost_inr": 15,
+ "oof_cost_per_1000": 5722.198996655518
+}
