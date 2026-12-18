@@ -1,0 +1,20 @@
+# Stack used: Intel macOS (x86_64), Python 3.12 -- the Intel-Mac combination from the brief.
+# On Linux the same pins install; add --extra-index-url https://download.pytorch.org/whl/cpu for a CPU-only torch.
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.6.1
+imbalanced-learn==0.13.0
+xgboost==3.0.5
+shap==0.49.1
+torch==2.2.2
+transformers==4.57.6
+sentence-transformers==5.7.0
+chromadb==1.0.20
+rank-bm25==0.2.2
+fastapi==0.115.12
+uvicorn==0.34.2
+pydantic==2.11.4
+httpx==0.28.1
+joblib==1.4.2

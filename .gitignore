@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+chroma_store/
+logs/
+.DS_Store
+*.ipynb
+*.png
+*.jpg
