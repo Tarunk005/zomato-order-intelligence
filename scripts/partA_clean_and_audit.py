@@ -8,6 +8,7 @@ import pandas as pd
 from scipy import stats
 from sklearn.model_selection import train_test_split
 
+from src.reporting import md_table as table
 from src.cleaning import (load_raw, clean_orders, assert_clean, flag_outliers, impute_train_test,
                           CITIES, TS_MIN, TS_MAX)
 
@@ -16,16 +17,6 @@ np.random.seed(SEED)
 md = []
 
 
-def table(df, floatfmt=4):
-    df = df.copy()
-    for c in df.columns:
-        if pd.api.types.is_float_dtype(df[c]):
-            df[c] = df[c].map(lambda v: f"{v:.{floatfmt}f}")
-    cols = [str(c) for c in df.columns]
-    lines = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
-    for _, r in df.iterrows():
-        lines.append("| " + " | ".join(str(v) for v in r.values) + " |")
-    return "\n".join(lines)
 
 
 # ------------------------------------------------------------------ 1-2. load + clean
