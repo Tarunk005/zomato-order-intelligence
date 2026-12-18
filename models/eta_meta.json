@@ -1,0 +1,5 @@
+{
+ "model": "Lasso",
+ "val_residual_sd": 5.3991,
+ "note": "68% of orders fall within about +/- this many minutes (ETA validation split)"
+}
