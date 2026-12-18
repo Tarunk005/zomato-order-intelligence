@@ -26,9 +26,9 @@ All data is synthetic (`data/generate_data.py`, seed 2026); no real company data
 README.md  requirements.txt  Dockerfile  .dockerignore  .gitignore
 data/        generate_data.py + generated files; train/test(.csv, _imputed.csv) from Part A; oos_questions.json; human_grades.json
 src/         cleaning.py, features.py (build_features + pipelines), reporting.py, nn_model.py, recommender.py, text_split.py
-scripts/     partA_clean_and_audit.py, partB_eta.py, partB_cancel.py, partB_neural.py, partC_customer_intelligence.py,
+scripts/     run_all.sh, partA_clean_and_audit.py, partB_eta.py, partB_cancel.py, partB_neural.py, partC_customer_intelligence.py,
              partD_build_index.py, partD_triage.py, partD_support_assistant.py, partE_serving_and_responsible_ai.py,
-             partE_gates_demo.py, partE_verification_log.py, partE_docker_check.sh
+             partE_gates_demo.py, partE_verification_log.py, partE_docker_check.sh, partD_human_check.py
 reports/     partA_data_audit.md, partB_eta_model.md, partB_cancel_risk.md, partB_neural_challenger.md,
              partC_customer_intelligence.md, partD_support_assistant.md, partE_serving_and_responsible_ai.md
 experiments/ experiment_log.csv (+ partD_triage_results.json, partD_answers.json)
@@ -38,7 +38,7 @@ prompts/     triage_zero_shot.txt, triage_few_shot.txt, rag_answer.txt, judge_ru
 app/         main.py (FastAPI), llm.py, retrieval.py, assistant.py
 guardrails/  input_guard.py, output_guard.py
 mlops/       pipeline_gates.py, monitoring.py, drift.py
-tests/       api_checks.py
+tests/       api_checks.py, guardrail_checks.py
 docs/        verification_log.md, model_card_eta.md, model_card_cancel_risk.md, decisions.md
 logs/        predictions.jsonl (gitignored)      chroma_store/ (gitignored)
 ```
@@ -131,6 +131,21 @@ docker build -t order-intel-api . && docker run --rm -p 8000:8000 order-intel-ap
 
 Inside the container the assistant runs with the stub and without the Chroma store, so `/support/ask` returns the
 refusal string with `refused: true` (documented in the verification log); the two prediction endpoints are complete.
+
+One command runs the whole sequence above (except Docker):
+
+```bash
+bash scripts/run_all.sh
+```
+
+## Known limitations
+
+- **Small local model.** Qwen2.5-0.5B answers short policy questions well when retrieval is right, but it cannot be trusted
+  as a judge (mean absolute difference of 2.5 points from the human grades) or as a stand-alone injection classifier; level 2
+  of the input guard therefore ORs the model verdict with an intent-pattern heuristic (details in the Part D report).
+- **Synthetic data.** All findings describe the generator's world (four months, five cities), not a real platform.
+- **Per-city fairness numbers** rest on 25–41 cancellations per city in the test set and are noisy.
+- **Docker image** runs the assistant with the stub and no Chroma store, so `/support/ask` refuses inside the container.
 
 ## Security note
 
