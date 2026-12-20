@@ -16,7 +16,8 @@
   },
   {
    "q": 7,
-   "accuracy": 5
+   "accuracy": 5,
+   "note": "I gave Q7 a 5 because the amount is big, so the customer can pay online instead, even if he/she has cash in hand."
   },
   {
    "q": 8,
@@ -24,7 +25,8 @@
   },
   {
    "q": 10,
-   "accuracy": 2
+   "accuracy": 2,
+   "note": "I gave Q10 a 2 because if the dal gets spoiled you can complain to us, but it cannot be returned. You can order another dal at the same cost."
   },
   {
    "q": 14,

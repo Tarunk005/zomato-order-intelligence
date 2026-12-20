@@ -270,15 +270,20 @@ A poor answer is traced to the first stage that failed: a false refusal by the t
 
 Grader: Tarunk005 (student). Rubric: accuracy, 1-5, as defined in prompts/judge_rubric.txt.
 
-| # | expected | answer (start) | human accuracy | judge accuracy | abs diff | human note |
-|---|---|---|---|---|---|---|
-| 1 | ZPOL-RF-01 | If you have not received the paneer roll you paid for and it was canceled after preparation, you may be eligib | 4 | 4 | 0 |  |
-| 4 | ZPOL-DL-01 | If your food arrived 40 minutes after the promised delivery time and it exceeded the promised arrival time by  | 5 | 3 | 2 |  |
-| 5 | ZPOL-DL-02 | If the delivery partner is not picking up calls, it means they will not be able to provide contact information | 4 | 4 | 0 |  |
-| 7 | ZPOL-PY-02 | No, you cannot pay cash for a 4,500 rupee party order as per the policies provided. The policy states that cas | 5 | 1 | 4 |  |
-| 8 | ZPOL-AC-01 | If you wish to erase your personal data, please contact our support team at [support@yourfooddeliveryapp.com]  | 4 | 5 | 1 |  |
-| 10 | ZPOL-QL-01 | The dal should be returned within 2 hours of delivery. | 2 | 5 | 3 |  |
-| 14 | ZPOL-RP-07 | The form used for ZF-330 disputes is ZF-330. | 4 | 5 | 1 |  |
-| 16 | ZPOL-PR-02 | No, Gold members do not pay a delivery fee on an order exceeding INR 3,000 from a restaurant located 3 km away | 4 | 4 | 0 |  |
+| # | expected | answer (start) | human accuracy | judge accuracy | abs diff |
+|---|---|---|---|---|---|
+| 1 | ZPOL-RF-01 | If you have not received the paneer roll you paid for and it was canceled after preparation, you may be eligib | 4 | 4 | 0 |
+| 4 | ZPOL-DL-01 | If your food arrived 40 minutes after the promised delivery time and it exceeded the promised arrival time by  | 5 | 3 | 2 |
+| 5 | ZPOL-DL-02 | If the delivery partner is not picking up calls, it means they will not be able to provide contact information | 4 | 4 | 0 |
+| 7 | ZPOL-PY-02 | No, you cannot pay cash for a 4,500 rupee party order as per the policies provided. The policy states that cas | 5 | 1 | 4 |
+| 8 | ZPOL-AC-01 | If you wish to erase your personal data, please contact our support team at [support@yourfooddeliveryapp.com]  | 4 | 5 | 1 |
+| 10 | ZPOL-QL-01 | The dal should be returned within 2 hours of delivery. | 2 | 5 | 3 |
+| 14 | ZPOL-RP-07 | The form used for ZF-330 disputes is ZF-330. | 4 | 5 | 1 |
+| 16 | ZPOL-PR-02 | No, Gold members do not pay a delivery fee on an order exceeding INR 3,000 from a restaurant located 3 km away | 4 | 4 | 0 |
 
 Mean absolute difference = **1.38**; share within one point = **62%**. Mean accuracy: human **4.00**, judge **3.88**. Judge higher than human on 3 answers, lower on 2, equal on 3.
+
+Grader's notes on the largest disagreements:
+
+- **Q7:** I gave Q7 a 5 because the amount is big, so the customer can pay online instead, even if he/she has cash in hand.
+- **Q10:** I gave Q10 a 2 because if the dal gets spoiled you can complain to us, but it cannot be returned. You can order another dal at the same cost.
