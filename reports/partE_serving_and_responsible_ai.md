@@ -20,7 +20,7 @@ Each prediction appends one JSON line to `logs/predictions.jsonl` (gitignored) w
 
 | requests | P50 (ms) | P95 (ms) | P99 (ms) | errors | flagged share, last 100 cancel-risk |
 |---|---|---|---|---|---|
-| 200 | 32.73 | 37.61 | 46.85 | 0 | 0.14 |
+| 200 | 28.84 | 33.28 | 42.30 | 0 | 0.14 |
 
 The P99 matters more than the average because one order in a hundred hitting the slow tail is still thousands of customers an hour at this scale, and the average hides those stalls (and the checkout path waits for the slowest call).
 

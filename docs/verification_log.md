@@ -1,6 +1,6 @@
 # Verification log
 
-Generated 2026-12-18 16:11 UTC on Darwin x86_64, Python 3.12.13. Every block below is the verbatim output of the command above it.
+Generated 2026-12-20 11:06 UTC on Darwin x86_64, Python 3.12.13. Every block below is the verbatim output of the command above it.
 
 ## 1. API checks (tests/api_checks.py)
 
@@ -61,7 +61,7 @@ PYTHONPATH=. python scripts/partE_serving_and_responsible_ai.py
 ```
 
 ```text
-200 requests: P50 32.73 ms, P95 37.61 ms, P99 46.85 ms; counter 200 predictions / 0 errors; gauge flagged share (last 100 cancel-risk) 0.14
+200 requests: P50 28.84 ms, P95 33.28 ms, P99 42.30 ms; counter 200 predictions / 0 errors; gauge flagged share (last 100 cancel-risk) 0.14
 shift: heavy_rain 184 -> 598 rows (414 relabelled of 2392)
                              feature  PSI bins    PSI   status
                                items         6 0.0007 no drift
@@ -98,33 +98,33 @@ exit status: 0
 
 | P50 (ms) | P95 (ms) | P99 (ms) |
 |---|---|---|
-| 32.73 | 37.61 | 46.85 |
+| 28.84 | 33.28 | 42.30 |
 
-Monitoring snapshot: `{"total_predictions": 200, "total_errors": 0, "cancel_flagged_share_last_100": 0.14, "latency_ms": {"p50": 32.72695100167766, "p95": 37.61330369852657, "p99": 46.853148157897515}}`
+Monitoring snapshot: `{"total_predictions": 200, "total_errors": 0, "cancel_flagged_share_last_100": 0.14, "latency_ms": {"p50": 28.84150049794698, "p95": 33.27624751036637, "p99": 42.29520195993236}}`
 
 ### 20 sample lines of logs/predictions.jsonl (the file itself is gitignored)
 
 ```json
-{"timestamp": "2026-12-18T16:12:47.272+00:00", "endpoint": "/predict/eta", "model_version": "eta-7476a9f3a663", "prediction": 51.212, "confidence": 5.3991, "latency_ms": 37.822}
-{"timestamp": "2026-12-18T16:12:47.306+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-afaf4ccd8616", "prediction": 0, "confidence": 0.888, "latency_ms": 30.003}
-{"timestamp": "2026-12-18T16:12:47.344+00:00", "endpoint": "/predict/eta", "model_version": "eta-7476a9f3a663", "prediction": 57.35, "confidence": 5.3991, "latency_ms": 35.114}
-{"timestamp": "2026-12-18T16:12:47.382+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-afaf4ccd8616", "prediction": 0, "confidence": 0.6362, "latency_ms": 34.943}
-{"timestamp": "2026-12-18T16:12:47.422+00:00", "endpoint": "/predict/eta", "model_version": "eta-7476a9f3a663", "prediction": 45.07, "confidence": 5.3991, "latency_ms": 36.218}
-{"timestamp": "2026-12-18T16:12:47.459+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-afaf4ccd8616", "prediction": 0, "confidence": 0.929, "latency_ms": 33.519}
-{"timestamp": "2026-12-18T16:12:47.494+00:00", "endpoint": "/predict/eta", "model_version": "eta-7476a9f3a663", "prediction": 37.275, "confidence": 5.3991, "latency_ms": 32.462}
-{"timestamp": "2026-12-18T16:12:47.529+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-afaf4ccd8616", "prediction": 0, "confidence": 0.5121, "latency_ms": 31.621}
-{"timestamp": "2026-12-18T16:12:47.564+00:00", "endpoint": "/predict/eta", "model_version": "eta-7476a9f3a663", "prediction": 48.366, "confidence": 5.3991, "latency_ms": 32.053}
-{"timestamp": "2026-12-18T16:12:47.599+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-afaf4ccd8616", "prediction": 0, "confidence": 0.9441, "latency_ms": 32.399}
-{"timestamp": "2026-12-18T16:12:47.635+00:00", "endpoint": "/predict/eta", "model_version": "eta-7476a9f3a663", "prediction": 59.879, "confidence": 5.3991, "latency_ms": 32.007}
-{"timestamp": "2026-12-18T16:12:47.671+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-afaf4ccd8616", "prediction": 0, "confidence": 0.5889, "latency_ms": 32.589}
-{"timestamp": "2026-12-18T16:12:47.708+00:00", "endpoint": "/predict/eta", "model_version": "eta-7476a9f3a663", "prediction": 81.632, "confidence": 5.3991, "latency_ms": 33.787}
-{"timestamp": "2026-12-18T16:12:47.744+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-afaf4ccd8616", "prediction": 1, "confidence": 0.6605, "latency_ms": 32.261}
-{"timestamp": "2026-12-18T16:12:47.779+00:00", "endpoint": "/predict/eta", "model_version": "eta-7476a9f3a663", "prediction": 63.283, "confidence": 5.3991, "latency_ms": 31.89}
-{"timestamp": "2026-12-18T16:12:47.814+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-afaf4ccd8616", "prediction": 0, "confidence": 0.5667, "latency_ms": 32.207}
-{"timestamp": "2026-12-18T16:12:47.850+00:00", "endpoint": "/predict/eta", "model_version": "eta-7476a9f3a663", "prediction": 59.643, "confidence": 5.3991, "latency_ms": 32.175}
-{"timestamp": "2026-12-18T16:12:47.885+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-afaf4ccd8616", "prediction": 0, "confidence": 0.7156, "latency_ms": 32.001}
-{"timestamp": "2026-12-18T16:12:47.923+00:00", "endpoint": "/predict/eta", "model_version": "eta-7476a9f3a663", "prediction": 36.392, "confidence": 5.3991, "latency_ms": 35.08}
-{"timestamp": "2026-12-18T16:12:47.965+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-afaf4ccd8616", "prediction": 0, "confidence": 0.5159, "latency_ms": 38.968}
+{"timestamp": "2026-12-20T11:07:54.751+00:00", "endpoint": "/predict/eta", "model_version": "eta-7476a9f3a663", "prediction": 51.212, "confidence": 5.3991, "latency_ms": 31.357}
+{"timestamp": "2026-12-20T11:07:54.779+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-afaf4ccd8616", "prediction": 0, "confidence": 0.888, "latency_ms": 24.402}
+{"timestamp": "2026-12-20T11:07:54.811+00:00", "endpoint": "/predict/eta", "model_version": "eta-7476a9f3a663", "prediction": 57.35, "confidence": 5.3991, "latency_ms": 29.285}
+{"timestamp": "2026-12-20T11:07:54.845+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-afaf4ccd8616", "prediction": 0, "confidence": 0.6362, "latency_ms": 31.178}
+{"timestamp": "2026-12-20T11:07:54.879+00:00", "endpoint": "/predict/eta", "model_version": "eta-7476a9f3a663", "prediction": 45.07, "confidence": 5.3991, "latency_ms": 30.455}
+{"timestamp": "2026-12-20T11:07:54.913+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-afaf4ccd8616", "prediction": 0, "confidence": 0.929, "latency_ms": 31.368}
+{"timestamp": "2026-12-20T11:07:54.946+00:00", "endpoint": "/predict/eta", "model_version": "eta-7476a9f3a663", "prediction": 37.275, "confidence": 5.3991, "latency_ms": 29.685}
+{"timestamp": "2026-12-20T11:07:54.977+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-afaf4ccd8616", "prediction": 0, "confidence": 0.5121, "latency_ms": 28.215}
+{"timestamp": "2026-12-20T11:07:55.016+00:00", "endpoint": "/predict/eta", "model_version": "eta-7476a9f3a663", "prediction": 48.366, "confidence": 5.3991, "latency_ms": 34.323}
+{"timestamp": "2026-12-20T11:07:55.048+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-afaf4ccd8616", "prediction": 0, "confidence": 0.9441, "latency_ms": 29.192}
+{"timestamp": "2026-12-20T11:07:55.079+00:00", "endpoint": "/predict/eta", "model_version": "eta-7476a9f3a663", "prediction": 59.879, "confidence": 5.3991, "latency_ms": 28.221}
+{"timestamp": "2026-12-20T11:07:55.111+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-afaf4ccd8616", "prediction": 0, "confidence": 0.5889, "latency_ms": 29.736}
+{"timestamp": "2026-12-20T11:07:55.146+00:00", "endpoint": "/predict/eta", "model_version": "eta-7476a9f3a663", "prediction": 81.632, "confidence": 5.3991, "latency_ms": 31.17}
+{"timestamp": "2026-12-20T11:07:55.177+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-afaf4ccd8616", "prediction": 1, "confidence": 0.6605, "latency_ms": 28.065}
+{"timestamp": "2026-12-20T11:07:55.212+00:00", "endpoint": "/predict/eta", "model_version": "eta-7476a9f3a663", "prediction": 63.283, "confidence": 5.3991, "latency_ms": 32.785}
+{"timestamp": "2026-12-20T11:07:55.244+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-afaf4ccd8616", "prediction": 0, "confidence": 0.5667, "latency_ms": 28.785}
+{"timestamp": "2026-12-20T11:07:55.275+00:00", "endpoint": "/predict/eta", "model_version": "eta-7476a9f3a663", "prediction": 59.643, "confidence": 5.3991, "latency_ms": 28.333}
+{"timestamp": "2026-12-20T11:07:55.306+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-afaf4ccd8616", "prediction": 0, "confidence": 0.7156, "latency_ms": 27.931}
+{"timestamp": "2026-12-20T11:07:55.338+00:00", "endpoint": "/predict/eta", "model_version": "eta-7476a9f3a663", "prediction": 36.392, "confidence": 5.3991, "latency_ms": 28.555}
+{"timestamp": "2026-12-20T11:07:55.369+00:00", "endpoint": "/predict/cancel-risk", "model_version": "cancel-afaf4ccd8616", "prediction": 0, "confidence": 0.5159, "latency_ms": 28.151}
 ```
 
 The lines contain only timestamp, endpoint, model version, prediction, confidence and latency — no request body, customer or order identifiers, personal data or keys.
@@ -163,3 +163,37 @@ INFO:     Application startup complete.
 INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
 INFO:     192.168.65.1:52355 - "GET /health HTTP/1.1" 200 OK
 ```
+
+## 6. Fresh-clone reproduction run (20 December 2026)
+
+The repository was cloned into an empty folder and the whole pipeline was rerun with `bash scripts/run_all.sh`. Key lines of its output, verbatim:
+
+```text
+=== data
+orders.csv rows: 12400 | unique order_id: 12000 | duplicates: 400
+=== Part A
+cleaned row count: 11960
+=== Part B1
+FINAL test RMSE=5.560 MAE=4.150 R2=0.8579; improvement vs baseline 62.3% (meets the 30% target); 13 rows logged
+=== Part B2
+best by mean CV PR-AUC: (e) XGB scale_pos_weight (gap to 2nd 0.0004; near-tie=True)
+cost-optimal threshold on training OOF = 0.60 (OOF cost 5722.2 INR/1000)
+=== Part B3
+early stopping at epoch 21; best epoch 13 (val PR-AUC 0.2937)
+=== Part C
+chosen K = 3
+sparsity 0.9179; test RMSE global-mean 1.1751, item-based 1.0055
+=== Part D index
+=== Part D triage
+zero_shot: accuracy 0.59, invalid-output rate 0.00
+few_shot: accuracy 0.97, invalid-output rate 0.00
+=== Part D assistant (includes the human-vs-judge check)
+best retriever: rerank
+chosen threshold: 0.25
+human vs judge on 8 answers: mean absolute difference 2.50, within one point 0%
+=== guardrail tests
+ALL GUARDRAIL CHECKS PASSED
+=== Part E verification log (API checks, gates, load test, drift, fairness)
+```
+
+Comparing the clone with the committed files: data, models and the Part A–D reports were byte-identical; only latency timings and a random-forest CV standard deviation in the 16th decimal place differed.
