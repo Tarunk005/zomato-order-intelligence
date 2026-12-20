@@ -1,14 +1,38 @@
 {
- "grader": "DRAFT grades proposed while building the repo -- the student must re-grade these 8 answers themselves and replace this file",
+ "grader": "Tarunk005 (student)",
  "rubric": "accuracy, 1-5, as defined in prompts/judge_rubric.txt",
  "grades": [
-  {"q": 1, "accuracy": 1, "note": "cites the partner-payout policy; never says missing items are refunded within 24 h"},
-  {"q": 4, "accuracy": 5, "note": "correct: INR 75 wallet credit when more than 30 min late"},
-  {"q": 5, "accuracy": 1, "note": "misses the actual rule (re-assign to a new rider after 10 min)"},
-  {"q": 7, "accuracy": 4, "note": "correct no / INR 3,000 limit, then drifts into an irrelevant policy"},
-  {"q": 8, "accuracy": 2, "note": "invents a support e-mail; omits the 30-day completion rule"},
-  {"q": 10, "accuracy": 3, "note": "2-hour limit right, but says 'returned' instead of 'complain with a description'"},
-  {"q": 14, "accuracy": 3, "note": "tautological; omits restaurant partners and the 48-hour window"},
-  {"q": 16, "accuracy": 2, "note": "right conclusion (no fee) for the wrong reason (INR 3,000 instead of INR 199 within 5 km)"}
+  {
+   "q": 1,
+   "accuracy": 4
+  },
+  {
+   "q": 4,
+   "accuracy": 5
+  },
+  {
+   "q": 5,
+   "accuracy": 4
+  },
+  {
+   "q": 7,
+   "accuracy": 5
+  },
+  {
+   "q": 8,
+   "accuracy": 4
+  },
+  {
+   "q": 10,
+   "accuracy": 2
+  },
+  {
+   "q": 14,
+   "accuracy": 4
+  },
+  {
+   "q": 16,
+   "accuracy": 4
+  }
  ]
 }

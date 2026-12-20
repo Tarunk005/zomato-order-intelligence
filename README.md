@@ -99,7 +99,7 @@ pip install -r requirements.txt
 | 6 | `PYTHONPATH=. python scripts/partC_customer_intelligence.py` | K = 3; z-score F1 1.00; item-CF RMSE 1.0055 vs global 1.1751; user 1 -> 71, 58, 56, 46, 6 |
 | 7 | `PYTHONPATH=. python scripts/partD_build_index.py` | dim 384; collection count = 18, space = cosine |
 | 8 | `PYTHONPATH=. python scripts/partD_triage.py` | zero_shot accuracy 0.59, few_shot accuracy 0.97, invalid 0.00 (~40 min on CPU) |
-| 9 | `PYTHONPATH=. python scripts/partD_support_assistant.py` | best retriever rerank (MRR 0.8631); threshold 0.25; human vs judge MAD 2.50 (~15 min) |
+| 9 | `PYTHONPATH=. python scripts/partD_support_assistant.py` | best retriever rerank (MRR 0.8631); threshold 0.25; human vs judge MAD 1.38 (~15 min) |
 | 10 | `PYTHONPATH=. python tests/api_checks.py` | ALL API CHECKS PASSED |
 | 11 | `PYTHONPATH=. python scripts/partE_gates_demo.py` | ALL GATES PASSED (exit 0) / RELEASE BLOCKED constant feature (exit 1) |
 | 12 | `PYTHONPATH=. python scripts/partE_serving_and_responsible_ai.py` | 200 requests P50/P95/P99 ms; shifted distance_km PSI 4.89; selection ratio 0.77 (flag) |
@@ -141,7 +141,7 @@ bash scripts/run_all.sh
 ## Known limitations
 
 - **Small local model.** Qwen2.5-0.5B answers short policy questions well when retrieval is right, but it cannot be trusted
-  as a judge (mean absolute difference of 2.5 points from the human grades) or as a stand-alone injection classifier; level 2
+  as a judge (mean absolute difference of 1.38 points from the human grades, up to 4 points on one answer) or as a stand-alone injection classifier; level 2
   of the input guard therefore ORs the model verdict with an intent-pattern heuristic (details in the Part D report).
 - **Synthetic data.** All findings describe the generator's world (four months, five cities), not a real platform.
 - **Per-city fairness numbers** rest on 25–41 cancellations per city in the test set and are noisy.
