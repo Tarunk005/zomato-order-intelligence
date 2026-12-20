@@ -9,7 +9,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 
-env = {**os.environ, "PATH": os.path.abspath(".venv/bin") + os.pathsep + os.environ.get("PATH", ""), "PYTHONPATH": ".", "HF_HUB_OFFLINE": "1", "TRANSFORMERS_VERBOSITY": "error",
+env = {**os.environ, "PATH": os.path.dirname(sys.executable) + os.pathsep + os.environ.get("PATH", ""), "PYTHONPATH": ".", "HF_HUB_OFFLINE": "1", "TRANSFORMERS_VERBOSITY": "error",
        "PYTHONWARNINGS": "ignore"}
 out = ["# Verification log\n",
        f"Generated {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} on {platform.system()} {platform.machine()}, "
