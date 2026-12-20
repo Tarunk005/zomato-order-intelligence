@@ -287,3 +287,5 @@ Grader's notes on the largest disagreements:
 
 - **Q7:** I gave Q7 a 5 because the amount is big, so the customer can pay online instead, even if he/she has cash in hand.
 - **Q10:** I gave Q10 a 2 because if the dal gets spoiled you can complain to us, but it cannot be returned. You can order another dal at the same cost.
+
+Would I trust the judge on its own? Yes, I would trust the judge to grade the answers on its own.

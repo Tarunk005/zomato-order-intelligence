@@ -28,6 +28,8 @@ section = (f"Grader: {hg['grader']}. Rubric: {hg['rubric']}.\n\n" + md_table(df)
 notes = [f"- **Q{h['q']}:** {h['note']}" for h in hg["grades"] if h.get("note")]
 if notes:
     section += "\nGrader's notes on the largest disagreements:\n\n" + "\n".join(notes) + "\n"
+if hg.get("conclusion"):
+    section += f"\nWould I trust the judge on its own? {hg['conclusion']}\n"
 path = "reports/partD_support_assistant.md"
 txt = open(path).read()
 txt = re.sub(r"(### Human grades vs judge \(8 answers\)\n\n?)(.*)\Z", lambda m: m.group(1) + section, txt, flags=re.S)
